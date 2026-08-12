@@ -1,0 +1,47 @@
+{
+    "name": "tims/shiprocket-php-sdk",
+    "description": "PHP SDK for the Shiprocket External API (v1)",
+    "version": "1.0.0",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "shiprocket",
+        "api",
+        "sdk",
+        "shipping",
+        "ecommerce",
+        "logistics"
+    ],
+    "authors": [
+        {
+            "name": "TIMS",
+            "homepage": "https://github.com/timslabs"
+        }
+    ],
+    "require": {
+        "php": "^8.0",
+        "ext-json": "*",
+        "guzzlehttp/guzzle": "^7.5"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.6|^10.0|^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tims\\Shiprocket\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tims\\Shiprocket\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit --configuration phpunit.xml"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}
