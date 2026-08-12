@@ -1,9 +1,9 @@
 {
     "name": "tims/shiprocket-php-sdk",
     "description": "PHP SDK for the Shiprocket External API (v1)",
-    "version": "1.1.0",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/timslabs/shiprocket-php-sdk",
     "keywords": [
         "shiprocket",
         "api",
@@ -18,6 +18,10 @@
             "homepage": "https://github.com/timslabs"
         }
     ],
+    "support": {
+        "issues": "https://github.com/timslabs/shiprocket-php-sdk/issues",
+        "source": "https://github.com/timslabs/shiprocket-php-sdk"
+    },
     "require": {
         "php": "^8.0",
         "ext-json": "*",
