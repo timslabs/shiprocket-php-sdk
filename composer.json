@@ -1,7 +1,7 @@
 {
     "name": "tims/shiprocket-php-sdk",
     "description": "PHP SDK for the Shiprocket External API (v1)",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "type": "library",
     "license": "MIT",
     "keywords": [

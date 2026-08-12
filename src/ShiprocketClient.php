@@ -17,6 +17,7 @@ use Tims\Shiprocket\Api\OrdersApi;
 use Tims\Shiprocket\Api\PickupApi;
 use Tims\Shiprocket\Api\ProductsApi;
 use Tims\Shiprocket\Api\ShipmentsApi;
+use Tims\Shiprocket\Api\WarehouseApi;
 
 final class ShiprocketClient
 {
@@ -107,5 +108,10 @@ final class ShiprocketClient
     public function international(): InternationalApi
     {
         return new InternationalApi($this->apiClient);
+    }
+
+    public function warehouse(): WarehouseApi
+    {
+        return new WarehouseApi($this->apiClient);
     }
 }

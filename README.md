@@ -116,13 +116,15 @@ Base URL: `https://apiv2.shiprocket.in/v1/external`
 | `$sr->ndr()` | NDR list / details / action |
 | `$sr->imports()` | Bulk import error / status check |
 | `$sr->international()` | International orders, couriers, manifest, KYC, bank details |
+| `$sr->warehouse()` | Warehouse SRF serviceability (`/v1/warehouse`, not under `/v1/external`) |
 
-This mirrors the External API surface on [apidocs.shiprocket.in](https://apidocs.shiprocket.in/).
+This mirrors the External API surface on [apidocs.shiprocket.in](https://apidocs.shiprocket.in/), plus warehouse SRF.
 
-Low-level escape hatch for any path:
+Low-level escape hatch for any path (relative to `/v1/external`, or host-absolute like `/v1/warehouse/...`):
 
 ```php
 $sr->apiClient()->invoke('GET', 'orders', ['page' => 1]);
+$sr->apiClient()->invoke('GET', '/v1/warehouse/srf-serviceability', ['postcode' => '110030']);
 ```
 
 ## Webhooks

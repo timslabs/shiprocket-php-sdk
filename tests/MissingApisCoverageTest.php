@@ -17,7 +17,7 @@ final class MissingApisCoverageTest extends TestCase
     public function test_new_and_extended_endpoints_hit_expected_paths(): void
     {
         $history = [];
-        $responses = array_fill(0, 40, new Response(200, ['Content-Type' => 'application/json'], '{"ok":true}'));
+        $responses = array_fill(0, 41, new Response(200, ['Content-Type' => 'application/json'], '{"ok":true}'));
         $mock = new MockHandler($responses);
         $stack = HandlerStack::create($mock);
         $stack->push(Middleware::history($history));
@@ -68,6 +68,11 @@ final class MissingApisCoverageTest extends TestCase
         $client->international()->createForwardShipment(['order_id' => 1]);
         $client->international()->addBankDetails(['account_number' => '1']);
         $client->international()->kyc(['document_type' => 'PASSPORT']);
+        $client->warehouse()->srfServiceability([
+            'postcode' => '110030',
+            'sku' => 'Baby-socket',
+            'quantity' => 1,
+        ]);
 
         $paths = array_map(
             static fn (array $entry): string => $entry['request']->getMethod().' '.$entry['request']->getUri()->getPath(),
@@ -114,6 +119,7 @@ final class MissingApisCoverageTest extends TestCase
             'POST /v1/external/international/shipments/create/forward-shipment',
             'POST /v1/external/international/settings/add-bank-details',
             'POST /v1/external/international/settings/international_kyc',
+            'GET /v1/warehouse/srf-serviceability',
         ], $paths);
     }
 

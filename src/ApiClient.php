@@ -91,7 +91,7 @@ class ApiClient
             throw new ApiException('Access token is not set. Call setAccessToken() first.', 401);
         }
 
-        $url = $this->basePath.'/'.ltrim($path, '/');
+        $url = $this->resolveUrl($path);
         $requestHeaders = array_merge([
             'Accept' => 'application/json',
         ], $headers);
@@ -148,7 +148,7 @@ class ApiClient
             throw new ApiException('Access token is not set. Call setAccessToken() first.', 401);
         }
 
-        $url = $this->basePath.'/'.ltrim($path, '/');
+        $url = $this->resolveUrl($path);
 
         try {
             $response = $this->httpClient->request(strtoupper($method), $url, [
@@ -164,6 +164,32 @@ class ApiClient
         }
 
         return $this->handleResponse($response, $asBinary);
+    }
+
+    /**
+     * Resolve a relative External API path, host-absolute path, or full URL.
+     *
+     * - `orders` → `{basePath}/orders`
+     * - `/v1/warehouse/srf-serviceability` → `{scheme}://{host}/v1/warehouse/...`
+     * - `https://...` → unchanged
+     */
+    private function resolveUrl(string $path): string
+    {
+        if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+            return $path;
+        }
+
+        if (str_starts_with($path, '/')) {
+            $parts = parse_url($this->basePath);
+            $origin = ($parts['scheme'] ?? 'https').'://'.($parts['host'] ?? 'apiv2.shiprocket.in');
+            if (! empty($parts['port'])) {
+                $origin .= ':'.$parts['port'];
+            }
+
+            return $origin.$path;
+        }
+
+        return $this->basePath.'/'.ltrim($path, '/');
     }
 
     /**
